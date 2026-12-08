@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import Lenis from 'lenis'
 import {
-  ArrowDown, ArrowDownRight, ArrowUpRight, Menu, X, Github, Linkedin,
+  ArrowDown, ArrowDownRight, ArrowUpRight, Menu, X,
   Mail, MapPin, Code2, Cloud, Monitor, Globe2, GraduationCap, Sparkles,
   Send, ArrowUp, Terminal, Layers3, Braces, Cpu
 } from 'lucide-react'
