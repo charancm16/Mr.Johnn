@@ -10,6 +10,14 @@ import { skills, projects, education } from './data/portfolio'
 
 const EMAIL = 'vjohnjoseph8@gmail.com'
 const PHONE = '9346450384'
+const planePaths = [
+  { className: 'aero-plane plane-1', viewBox: '0 0 64 64' },
+  { className: 'aero-plane plane-2', viewBox: '0 0 64 64' },
+  { className: 'aero-plane plane-3', viewBox: '0 0 64 64' },
+  { className: 'aero-plane plane-4', viewBox: '0 0 64 64' },
+  { className: 'aero-plane plane-5', viewBox: '0 0 64 64' }
+]
+
 const navItems = ['Home', 'About', 'Skills', 'Projects', 'Education', 'Contact']
 
 const reveal = {
@@ -79,6 +87,17 @@ function App() {
 
   return <div className="site-shell">
     <div className="noise" aria-hidden="true" />
+    <div className="aero-watermark" aria-hidden="true">
+      {planePaths.map(plane => (
+        <svg key={plane.className} className={plane.className} viewBox={plane.viewBox} fill="none">
+          <path
+            d="M58 14L38 24L20 14L15 17L28 29L18 39L10 37L7 40L15 45L20 53L23 50L21 42L31 32L43 45L46 40L36 22L58 14Z"
+            fill="currentColor"
+          />
+          <path d="M6 52C12 48 16 44 21 39" stroke="currentColor" strokeWidth="1.4" strokeDasharray="3 4" strokeLinecap="round" opacity="0.55" />
+        </svg>
+      ))}
+    </div>
     <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <a className="brand" href="#home" onClick={e => { e.preventDefault(); goTo('Home') }} aria-label="Victor John Joseph home">
         <span className="brand-mark">VJ<span>.</span></span>
@@ -128,9 +147,25 @@ function App() {
       <section className="about section-wrap section-pad" id="about">
         <SectionHeading eyebrow="A LITTLE ABOUT ME" title={<>Curiosity first.<br/>Code follows.</>} note="A little context about the person behind the screen." />
         <div className="about-grid">
-          <motion.div className="about-photo-wrap" initial={{ opacity: 0, y: 35 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .8 }}>
+          <motion.div
+            className="about-photo-wrap glass-card"
+            initial={{ opacity: 0, y: 40, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          >
             <div className="about-photo-backdrop" />
-            <img src="/images/about-fullbody.webp" alt="Full-body portrait of Victor John Joseph" loading="lazy" className="about-photo" />
+            <motion.img
+              src="/images/about-fullbody.webp"
+              alt="Full-body portrait of Victor John Joseph"
+              loading="lazy"
+              className="about-photo"
+              initial={{ opacity: 0, scale: 1.06, y: 18 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              whileHover={{ y: -6, scale: 1.02 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            />
             <span className="photo-caption">THE PERSON BEHIND THE CODE <span>↗</span></span>
           </motion.div>
           <motion.div className="about-copy" variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }}>
@@ -152,7 +187,7 @@ function App() {
       <section className="skills section-wrap section-pad" id="skills">
         <SectionHeading eyebrow="WHAT I WORK WITH" title={<>My technical<br/>arsenal.</>} note="Tools and technologies I've explored through learning and building." />
         <div className="skills-grid">
-          {skills.map((group, i) => <motion.article key={group.title} className="skill-card" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .07, duration: .6 }}>
+          {skills.map((group, i) => <motion.article key={group.title} className="skill-card glass-card" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .07, duration: .6 }}>
             <div className="skill-card-top"><span>0{i + 1}</span>{i === 3 ? <Cloud /> : i === 4 ? <Terminal /> : i === 2 ? <Layers3 /> : i === 1 ? <Braces /> : <Code2 />}</div>
             <h3>{group.title}</h3>
             <div className="skill-tags">{group.items.map(skill => <span key={skill}>{skill}</span>)}</div>
@@ -164,7 +199,7 @@ function App() {
       <section className="projects section-wrap section-pad" id="projects">
         <SectionHeading eyebrow="SELECTED WORK" title={<>Things I've<br/>built.</>} note="A selection of projects and practical explorations." />
         <div className="project-list">
-          {projects.map((project, i) => <motion.article key={project.number} className={`project-card ${project.accent}`} initial={{ opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .18 }} transition={{ duration: .7 }}>
+          {projects.map((project, i) => <motion.article key={project.number} className={`project-card glass-card ${project.accent}`} initial={{ opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .18 }} transition={{ duration: .7 }}>
             <div className="project-info">
               <div className="project-meta"><span>{project.number} / 04</span><span>{project.category}</span></div>
               <h3>{project.name}<span>.</span></h3>
@@ -193,7 +228,7 @@ function App() {
         </div>
       </section>
 
-      <section className="journey section-wrap" id="journey">
+      <section className="journey glass-card section-wrap" id="journey">
         <div className="journey-content">
           <span className="eyebrow"><i /> BEYOND THE CODE</span>
           <p className="journey-kicker">A PERSONAL NOTE</p>
@@ -212,7 +247,7 @@ function App() {
             <div className="contact-line"><span><MapPin /></span><div><small>LOCATION</small><strong>Vijayawada, Andhra Pradesh</strong></div></div>
             <div className="contact-social-note">GITHUB & LINKEDIN LINKS CAN BE ADDED WHEN VERIFIED.</div>
           </div>
-          <form className="contact-form" onSubmit={submitContact}>
+          <form className="contact-form glass-card" onSubmit={submitContact}>
             <div className="form-heading"><span>01 — SAY HELLO</span><h3>Send a message<span>.</span></h3></div>
             <label>Your name<input value={form.name} onChange={e => setForm({...form, name: e.target.value})} placeholder="Name" autoComplete="name" /></label>
             <label>Your email<input type="email" value={form.email} onChange={e => setForm({...form, email: e.target.value})} placeholder="you@example.com" autoComplete="email" /></label>
